@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Catalog & Store | DJ THULARA</title>
+  <meta name="description" content="Browse exclusive DJ remixes by DJ THULARA. Filter by category, search by BPM or track title, select multiple songs, and order instantly via WhatsApp.">
+  <meta name="keywords" content="DJ Thulara catalog, buy DJ remixes, Choka songs, Punjabi remix catalog, Sri Lanka DJ store">
+  
+  <link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon" data-brand-logo="nav">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <span class="brand-name-text" data-brand-name>DJ <span class="brand-accent">THULARA</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="store.html" class="nav-link active">Store</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#store-table-section" class="cart-pill" title="View Selected Songs">
+            <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Selected</span>
+            <span class="cart-count-badge">0</span>
+          </a>
+
+          <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle navigation">
+            <svg class="svg-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-nav" class="mobile-nav">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="store.html" class="mobile-nav-link active">Store Catalog</a>
+    <a href="about.html" class="mobile-nav-link">About DJ Thulara</a>
+    <a href="contact.html" class="mobile-nav-link">Contact & Socials</a>
+  </div>
+
+  <main class="container" style="padding-bottom: 7rem;">
+    <!-- Store Hero -->
+    <section class="store-hero">
+      <h1 class="store-hero-title">MUSIC STORE CATALOG</h1>
+      <p class="store-hero-desc">
+        Browse and select track titles from DJ Thulara's exclusive remix collections. Select multiple songs, calculate your total, and order directly via WhatsApp.
+      </p>
+    </section>
+
+    <!-- Dynamic Category Filter Bar -->
+    <div class="category-filter-wrapper">
+      <div id="category-filter-bar" class="category-filter-bar">
+        <!-- Rendered by js/store.js -->
+        <button class="filter-pill active" data-category-id="all">
+          <span class="filter-pill-text">All Songs</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Controls Bar -->
+    <div class="store-controls-bar">
+      <div class="search-input-wrapper">
+        <span class="search-icon">
+          <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input 
+          type="text" 
+          id="store-search-input" 
+          class="store-search-input" 
+          placeholder="Search by song name, BPM (e.g. 128), or category..." 
+          autocomplete="off"
+        >
+        <span id="search-clear-btn" class="search-clear-btn" style="display: none;" title="Clear search">&times;</span>
+      </div>
+
+      <div class="store-actions-wrapper">
+        <select id="store-sort-select" class="custom-select" aria-label="Sort Songs">
+          <option value="default">Default Order</option>
+          <option value="name-asc">Name: A to Z</option>
+          <option value="name-desc">Name: Z to A</option>
+          <option value="bpm-low">BPM: Low to High</option>
+          <option value="bpm-high">BPM: High to Low</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+
+        <button id="btn-select-all-filtered" class="btn btn-sm btn-outline" title="Select all currently visible songs">
+          <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Select All
+        </button>
+
+        <button id="btn-clear-selection-top" class="btn btn-sm btn-secondary" title="Deselect all songs">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Count Bar -->
+    <div class="results-meta-bar">
+      <span id="results-count-text">Loading catalog...</span>
+      <small class="text-muted">Click row or checkbox to select tracks</small>
+    </div>
+
+    <!-- Loading State -->
+    <div id="store-loading" class="empty-state">
+      <div class="equalizer-visual" style="margin-bottom: 1rem;">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <p>Loading DJ Thulara Music Catalog...</p>
+    </div>
+
+    <!-- Store Catalog Container -->
+    <div id="store-content" style="display: none;">
+      <!-- Desktop Table -->
+      <section id="store-table-section" class="table-responsive-wrapper">
+        <table class="songs-table">
+          <thead>
+            <tr>
+              <th class="col-checkbox" scope="col">
+                <span class="sr-only">Select</span>
+              </th>
+              <th class="col-name" scope="col">Remix Song Name</th>
+              <th class="col-bpm" scope="col">BPM</th>
+              <th class="col-category" scope="col">Category</th>
+              <th class="col-price" scope="col">Price</th>
+              <th class="col-action" scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="songs-table-body">
+            <!-- Dynamically populated by js/store.js -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Mobile Compact Cards Layout -->
+      <div id="mobile-songs-container" class="mobile-songs-container">
+        <!-- Dynamically populated by js/store.js on mobile screens -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="songs-empty-state" class="empty-state" style="display: none;">
+        <svg class="svg-icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3 class="empty-state-title">No Songs Found</h3>
+        <p>No tracks match your current category or search criteria. Try a different search term or select "All Songs".</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Selection & WhatsApp Checkout Bar -->
+  <aside id="sticky-selection-bar" class="sticky-selection-bar" aria-label="Selection summary">
+    <div class="container">
+      <div class="sticky-bar-inner">
+        <div class="sticky-bar-info">
+          <span id="sticky-selected-count" class="sticky-selected-count">0 Songs Selected</span>
+          <div class="sticky-total-box">
+            <span class="sticky-total-label">Total:</span>
+            <span id="sticky-total-price" class="sticky-total-price">Rs. 0</span>
+          </div>
+        </div>
+
+        <div class="sticky-bar-actions">
+          <button id="btn-sticky-clear" class="btn btn-secondary btn-sm" title="Clear all selected songs">
+            Clear
+          </button>
+          <button id="btn-buy-selected" class="btn btn-whatsapp btn-buy-selected">
+            <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+            BUY SELECTED SONGS
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fixed "Samples Here" Floating Popup -->
+  <a 
+    id="samples-popup-btn" 
+    href="https://youtube.com/@djthulara" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    class="samples-popup-btn"
+    aria-label="Samples Here"
+  >
+    <span class="samples-popup-dot" aria-hidden="true"></span>
+    <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <span id="samples-popup-text">Samples Here</span>
+    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <line x1="10" y1="14" x2="21" y2="3"></line>
+    </svg>
+  </a>
+
+  <!-- Buy Confirmation Modal -->
+  <div id="order-confirmation-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-confirm-title" class="modal-title">Review & Confirm Order</h3>
+          <small class="text-muted">Review your selected tracks before dispatching to WhatsApp</small>
+        </div>
+        <button id="modal-order-close" class="modal-close-btn" aria-label="Close modal">
+          <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Selected Tracks Itemized List -->
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-white);">Selected Tracks (<span id="modal-total-count">0</span>)</h4>
+        <div id="modal-selected-songs-list" class="modal-selected-songs-list">
+          <!-- Populated dynamically by js/store.js with individual track delete buttons -->
+        </div>
+
+        <!-- Summary Box -->
+        <div class="modal-order-summary">
+          <div class="modal-summary-row">
+            <span class="text-muted">DJ WhatsApp Contact:</span>
+            <span id="modal-whatsapp-number" class="text-electric">+94 77 123 4567</span>
+          </div>
+          <div class="modal-summary-row total-row">
+            <span>Total Calculated Amount:</span>
+            <span id="modal-total-price">Rs. 0</span>
+          </div>
+        </div>
+
+        <div class="modal-whatsapp-notice">
+          ℹ️ <strong>WhatsApp Order Notice:</strong> Clicking <strong>BUY NOW</strong> generates a formatted message and launches WhatsApp. You will review and manually press <strong>Send</strong> in WhatsApp. Orders are finalized directly in the chat with DJ Thulara.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-order-cancel" class="btn btn-secondary">
+          Cancel
+        </button>
+        <button id="modal-order-confirm-btn" class="btn btn-whatsapp">
+          <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+          </svg>
+          BUY NOW VIA WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0.5rem;">
+            <div class="brand-icon" data-brand-logo="footer">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <span class="brand-name-text" data-brand-name>DJ <span class="brand-accent">THULARA</span></span>
+          </a>
+          <p data-footer-desc class="footer-brand-desc">
+            The official premium DJ music store for DJ THULARA. High-quality DJ tracks, exclusive club edits, and prompt delivery via WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="store.html">Store Catalog</a></li>
+            <li><a href="about.html">About DJ Thulara</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">WhatsApp Support</h4>
+          <p class="footer-brand-desc" style="margin-top: 0;">
+            Direct order assistance and custom track inquiries available daily on WhatsApp.
+          </p>
+          <a data-whatsapp-link href="https://wa.me/94771234567" target="_blank" class="btn btn-whatsapp btn-sm">
+            Chat with DJ Thulara
+          </a>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Social Media</h4>
+          <div class="social-links">
+            <a href="https://facebook.com/djthulara" target="_blank" rel="noopener" class="social-icon-btn" title="Facebook">
+              <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://youtube.com/@djthulara" target="_blank" rel="noopener" class="social-icon-btn" title="YouTube">
+              <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#080D18"></polygon></svg>
+            </a>
+            <a href="https://instagram.com/djthulara" target="_blank" rel="noopener" class="social-icon-btn" title="Instagram">
+              <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://tiktok.com/@djthulara" target="_blank" rel="noopener" class="social-icon-btn" title="TikTok">
+              <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.95-4.54V8.08a8.16 8.16 0 0 0 4.82 1.57V6.69h-1z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-footer-copyright>© 2026 DJ THULARA. All Rights Reserved.</p>
+        <p>Premium DJ Remix Catalog System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>
