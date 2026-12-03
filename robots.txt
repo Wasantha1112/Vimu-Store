@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin
 
-Sitemap: https://djthulara.com/sitemap.xml
+Sitemap: www.vimuremixstore.giize.com/sitemap.xml
