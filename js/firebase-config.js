@@ -12,12 +12,12 @@
  */
 
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY_HERE",
-  authDomain: "dj-thulara-store.firebaseapp.com",
-  projectId: "dj-thulara-store",
-  storageBucket: "dj-thulara-store.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBQzAdfIg_zKb3i3FJyrh-SMDcBbTc9UXo",
+  authDomain: "vimuremixstore.firebaseapp.com",
+  projectId: "vimuremixstore",
+  storageBucket: "vimuremixstore.firebasestorage.app",
+  messagingSenderId: "655208578410",
+  appId: "1:655208578410:web:aec11ba3d203ccbd5bb913"
 };
 
 /**
