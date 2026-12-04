@@ -1,27 +1,33 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
-    <loc>www.vimuremixstore.giize.com/</loc>
+    <loc>https://www.vimuremixstore.giize.com/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
   </url>
+
   <url>
-    <loc>www.vimuremixstore.giize.com/store.html</loc>
+    <loc>https://www.vimuremixstore.giize.com/store.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
+
   <url>
-    <loc>www.vimuremixstore.giize.com/about.html</loc>
+    <loc>https://www.vimuremixstore.giize.com/about.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
+
   <url>
-    <loc>www.vimuremixstore.giize.com/contact.html</loc>
+    <loc>https://www.vimuremixstore.giize.com/contact.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
+
 </urlset>
