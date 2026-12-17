@@ -832,7 +832,7 @@ function initSongFormHandlers() {
       document.getElementById("modal-song-title").textContent = "Add New DJ Remix Song";
       songForm.reset();
       document.getElementById("song-form-bpm").value = 128;
-      document.getElementById("song-form-price").value = 350;
+      document.getElementById("song-form-price").value = 100;
       document.getElementById("song-form-order").value = adminSongs.length + 1;
       openModal("modal-song-form");
     };
